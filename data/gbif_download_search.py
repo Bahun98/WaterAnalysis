@@ -34,7 +34,7 @@ for key, name in taxon_keys.items():
         if r["endOfRecords"]:
             break
         time.sleep(0.2)
-    print(f"{name}: {sum(1 for row in rows if row['scientificName'] and name.split()[0] in row['scientificName'])} so far")
+    print(f"{name}: {sum(1 for row in rows if row['scientificName'] and name.split()[0] in row['scientificName'])} records found")
 
 # 3. Save
 df = pd.DataFrame(rows)
