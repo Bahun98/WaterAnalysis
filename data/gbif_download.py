@@ -53,7 +53,7 @@ while True:
         raise RuntimeError(f"Download {download_key} ended with status {status}")
     time.sleep(30)
 
-print("DOI:", meta["doi"])  # cite this exact DOI in your methods section
+print("DOI:", meta["doi"])
 
 # 4. Fetch and unzip the result
 out_dir = "gbif_export"
