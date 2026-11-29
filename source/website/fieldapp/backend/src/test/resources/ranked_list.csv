@@ -1,0 +1,5 @@
+rank,piece_id,score,network_band,cum_effort_pct,rank_within_kind,band_within_kind,kind_label,water_type,board,width_class,size_m,length_m,area_m2,effort_m,main_drainage,block_id,pieces_represented,ndff_status,lon,lat,x_rd,y_rd,pdok_id
+1,A1,0.98,0-5 %,0.0,1,0-5 %,"area (pond, lake or wide water)",waterloop,Aa En Maas,>12,35.4,,1253.7,142.0,yes,29_81,1.0,NDFF record of a target plant,5.25,51.67,145597.8,409966.5,id-a1
+2,L2,0.90,0-5 %,0.4,1,0-5 %,line (ditch or stream),waterloop,De Dommel,1.5-3,300,300,,300.0,no,30_81,20.0,no NDFF record (random sample),5.35,51.63,152310.7,405370.3,id-l2
+3,L3,0.50,20-30 %,25.0,2,5-10 %,line (ditch or stream),waterloop,De Dommel,3-6,120,120,,120.0,no,30_81,12.0,"NDFF surveyed, no target plant",5.36,51.64,152410.7,405470.3,id-l3
+4,L4,0.20,30-100 %,60.0,3,30-100 %,line (ditch or stream),waterloop,Aa En Maas,1.5-3,80,80,,80.0,no,29_81,30.0,no NDFF record (random sample),5.26,51.68,145697.8,410066.5,id-l4

@@ -1,0 +1,5 @@
+band,first_pct_of_effort,min_score,pieces_in_list,network_pieces_represented,network_effort_share_pct
+0-5 %,top 5 %,0.7569714701535013,738,3133,5.0
+5-10 %,top 10 %,0.6579875407250961,1369,7056,10.0
+10-20 %,top 20 %,0.5476628003070234,2330,15180,20.0
+20-30 %,top 30 %,0.44967536966833,3264,24967,30.0

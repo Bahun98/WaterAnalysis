@@ -1,0 +1,22 @@
+Pieces ranked: 6511 (1021 with an NDFF record of a target plant, 2530 surveyed without one, 2960 random sample)
+
+Represented network: 114272 pieces, 11156 km of effort
+
+Share of recorded positives found at 5, 10, 20, 30 % effort: 0.294, 0.430, 0.574, 0.694
+
+AUC positives against surveyed negatives: 0.489
+
+Pieces per band:
+network_band
+0-5 %        738
+5-10 %       631
+10-20 %      961
+20-30 %      934
+30-100 %    3247
+
+Band cut-offs:
+   band first_pct_of_effort  min_score  pieces_in_list  network_pieces_represented  network_effort_share_pct
+  0-5 %             top 5 %   0.756971             738                        3133                       5.0
+ 5-10 %            top 10 %   0.657988            1369                        7056                      10.0
+10-20 %            top 20 %   0.547663            2330                       15180                      20.0
+20-30 %            top 30 %   0.449675            3264                       24967                      30.0

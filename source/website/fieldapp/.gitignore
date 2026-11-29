@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.angular/
+target/
+backend/src/main/resources/static/
+# the ranking files hold NDFF-derived columns: check the licence before committing them
+data/
+*.log
