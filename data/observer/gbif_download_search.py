@@ -38,6 +38,6 @@ for key, name in taxon_keys.items():
 
 # 3. Save
 df = pd.DataFrame(rows)
-df.to_csv("gbif_search_export.csv", index=False)
+df.to_csv("data/observer/gbif_search_export.csv", index=False)
 print(f"\n{len(df)} total records saved to gbif_search_export.csv")
 print(df["species"].value_counts())

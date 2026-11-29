@@ -1,0 +1,13 @@
+# Python environment and caches
+.venv/
+__pycache__/
+
+# Input data: NDFF exports and Sentinel-2 downloads. Large, and NDFF has data-use terms, so check them before sharing.
+in/
+
+# Pipeline files that SQ1 reads (large). The SQ1 results stay in the repository.
+out/*
+!out/temporal/
+!out/spatial/
+!out/mcdm/
+!out/figures/
