@@ -1,0 +1,7 @@
+# SQ1 analysis. Versions are the ones installed in the .venv that produced the SQ1 results (Python 3.12.10, Windows),
+# except matplotlib, which is only needed for scripts/sq1_figures.py.
+pandas==3.1.1
+numpy==2.5.5
+geopandas==1.2.0
+shapely==2.2.0
+matplotlib==3.11.2

@@ -1,0 +1,8 @@
+candidate,share_rank1,share_top2,median_rank
+Sentinel-2,0.5642,0.7581,1.0
+Landsat 8/9,0.0,0.1743,4.0
+Sentinel-1 radar,0.0806,0.2641,4.0
+PlanetScope (commercial),0.2399,0.4416,3.0
+"PlanetScope (free, sparse)",0.0108,0.1437,4.0
+EnMAP,0.0,0.0371,7.0
+Pleiades Neo / WorldView-3,0.1045,0.1812,6.0
