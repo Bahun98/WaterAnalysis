@@ -1,0 +1,244 @@
+<header class="top">
+  <div class="brand">
+    <strong>Invasive aquatic vegetation screening</strong>
+    <span>De Dommel and Aa en Maas · ranked water pieces</span>
+  </div>
+  <p class="banner" role="note">
+    <b>Screening aid, not a confirmation.</b> A high rank means "look here first", not "the plant is here".
+  </p>
+</header>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+
+<main class="layout">
+  <!-- filters -->
+  <aside class="left" aria-label="Filters">
+    <section>
+      <h2>Ranking</h2>
+      <div class="seg" role="group" aria-label="Ranking mode">
+        <button type="button" [class.on]="filters().ranking === 'pooled'" (click)="setRanking('pooled')">One list</button>
+        <button type="button" [class.on]="filters().ranking === 'kind'" (click)="setRanking('kind')">Ditches and areas apart</button>
+      </div>
+      <p class="hint">
+        "Apart" takes the top share inside ditches and inside areas separately. Use it when you want to check narrow ditches,
+        which the single list under-covers.
+      </p>
+    </section>
+
+    <section>
+      <h2>Effort band</h2>
+      <p class="hint">Share of the field effort (ditch length, or an area's edge) you would walk, best scores first.</p>
+      @for (b of bands; track b.name) {
+        <label class="check">
+          <input type="checkbox" [checked]="filters().bands.includes(b.limit)" (change)="toggleBand(b.limit)" />
+          <span class="dot" [style.background]="b.color"></span>
+          <span class="grow">{{ b.label }}</span>
+          <span class="num">{{ bandCounts()[b.name] ?? 0 | number }}</span>
+        </label>
+      }
+    </section>
+
+    <section>
+      <h2>Kind of water</h2>
+      <div class="seg" role="group" aria-label="Kind">
+        <button type="button" [class.on]="filters().kind === ''" (click)="setKind('')">All</button>
+        <button type="button" [class.on]="filters().kind === 'line'" (click)="setKind('line')">Ditch or stream</button>
+        <button type="button" [class.on]="filters().kind === 'area'" (click)="setKind('area')">Pond or lake</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Water board</h2>
+      @for (b of boardNames(); track b) {
+        <label class="check">
+          <input type="checkbox" [checked]="boardOn(b)" (change)="toggleBoard(b)" />
+          <span class="grow">{{ b }}</span>
+          <span class="num">{{ summary()?.boards?.[b] | number }}</span>
+        </label>
+      }
+    </section>
+
+    @if (statusKeys().length) {
+      <section>
+        <h2>NDFF status</h2>
+        @for (s of statusKeys(); track s.key) {
+          <label class="check">
+            <input type="checkbox" [checked]="statusOn(s.key)" (change)="toggleStatus(s.key)" />
+            <span class="grow">{{ s.label }}</span>
+            <span class="num">{{ summary()?.status?.[s.key] | number }}</span>
+          </label>
+        }
+        <button type="button" class="link" (click)="hideRecorded()">Hide pieces that already have a record</button>
+      </section>
+    }
+
+    <section>
+      <h2>Minimum score: {{ filters().minScore | number: '1.2-2' }}</h2>
+      <input type="range" min="0" max="0.95" step="0.05" [value]="filters().minScore" (input)="setMinScore($any($event.target).value)" aria-label="Minimum score" />
+    </section>
+
+    <section>
+      <h2>Search</h2>
+      <input type="search" class="text" placeholder="Piece id or block (e.g. L067804, 29_81)" [value]="filters().text" (input)="setText($any($event.target).value)" />
+    </section>
+
+    <section class="actions">
+      <a class="btn" [href]="exportUrl()" download>Download these pieces (CSV)</a>
+      <button type="button" class="link" (click)="reset()">Reset filters</button>
+    </section>
+  </aside>
+
+  <!-- map -->
+  <section class="mapwrap" aria-label="Map">
+    <app-map-view [features]="features()" [selectedId]="selectedId()" [focus]="focus()" [fitBounds]="fit()" (picked)="pick($event, false)" />
+    <div class="count" aria-live="polite">
+      @if (loading()) { Loading… } @else { {{ features()?.features?.length ?? 0 | number }} of {{ summary()?.pieces ?? 0 | number }} pieces shown }
+      <button type="button" class="link small" (click)="zoomToShown()">Zoom to shown</button>
+    </div>
+    <div class="legend" aria-label="Legend">
+      @for (b of bands; track b.name) {
+        <div><span class="dot" [style.background]="b.color"></span>{{ b.label }}</div>
+      }
+      @if (summary()?.showNdffStatus) {
+        <div><span class="dot ring"></span>NDFF record of a target plant</div>
+      }
+      <div class="small">Big dot: pond or lake. Small dot: ditch or stream (shown at its middle).</div>
+    </div>
+  </section>
+
+  <!-- right panel -->
+  <aside class="right">
+    <nav class="tabs" role="tablist">
+      <button role="tab" [class.on]="tab() === 'piece'" [attr.aria-selected]="tab() === 'piece'" (click)="setTab('piece')">Piece</button>
+      <button role="tab" [class.on]="tab() === 'list'" [attr.aria-selected]="tab() === 'list'" (click)="setTab('list')">Ranked list</button>
+      <button role="tab" [class.on]="tab() === 'blocks'" [attr.aria-selected]="tab() === 'blocks'" (click)="setTab('blocks')">Blocks</button>
+      <button role="tab" [class.on]="tab() === 'about'" [attr.aria-selected]="tab() === 'about'" (click)="setTab('about')">About</button>
+    </nav>
+
+    <div class="panel">
+      @switch (tab()) {
+        @case ('piece') {
+          @if (selected(); as p) {
+            <div class="piece">
+              <div class="chip" [style.background]="colorOf(p.band)" [class.darktext]="p.band !== '0-5 %' && p.band !== '5-10 %'">{{ p.band }} of effort</div>
+              <h3>{{ p.id }}</h3>
+              <p class="sub">{{ p.kindLabel }} · {{ p.board }}</p>
+              <dl>
+                <dt>Rank, one list</dt><dd>#{{ p.rank | number }} (band {{ p.band }})</dd>
+                <dt>Rank, apart</dt><dd>#{{ p.rankWithinKind | number }} (band {{ p.bandWithinKind }})</dd>
+                <dt>Score</dt><dd>{{ p.score | number: '1.2-2' }}</dd>
+                <dt>Cumulative effort</dt><dd>{{ p.cumEffortPct | number: '1.1-1' }} % of the network before this piece</dd>
+                @if (p.status !== 'hidden') { <dt>NDFF status</dt><dd>{{ p.statusLabel }}</dd> }
+                <dt>Water type</dt><dd>{{ p.waterType }}, width class {{ p.widthClass }} m</dd>
+                @if (p.lengthM !== null) { <dt>Length</dt><dd>{{ p.lengthM | number: '1.0-0' }} m</dd> }
+                @if (p.areaM2 !== null) { <dt>Area</dt><dd>{{ p.areaM2 | number: '1.0-0' }} m²</dd> }
+                <dt>Effort</dt><dd>{{ p.effortM | number: '1.0-0' }} m</dd>
+                <dt>Stands for</dt><dd>{{ p.piecesRepresented | number: '1.0-0' }} network piece(s)</dd>
+                <dt>5-km block</dt><dd>{{ p.blockId }}</dd>
+                <dt>Main drainage</dt><dd>{{ p.mainDrainage }}</dd>
+                <dt>Position</dt><dd>{{ p.lat | number: '1.5-5' }}, {{ p.lon | number: '1.5-5' }}</dd>
+                <dt>PDOK id</dt><dd class="mono">{{ p.pdokId }}</dd>
+              </dl>
+              <div class="row">
+                <a class="btn" [href]="mapsUrl(p)" target="_blank" rel="noopener">Open in Google Maps</a>
+                <a class="btn ghost" [href]="osmUrl(p)" target="_blank" rel="noopener">OpenStreetMap</a>
+                <button type="button" class="btn ghost" (click)="copyCoords(p)">{{ copied() ? 'Copied' : 'Copy position' }}</button>
+              </div>
+              <p class="hint">A ditch or stream is drawn at its middle point only. Its real line is in the water-unit file of the data preparation step.</p>
+            </div>
+          } @else {
+            <p class="empty">Click a point on the map, or a row in the ranked list, to see the piece here.</p>
+          }
+        }
+
+        @case ('list') {
+          <p class="hint">{{ page()?.total ?? 0 | number }} pieces match the filters. Click a row to zoom to it.</p>
+          <table class="grid">
+            <thead><tr><th>{{ filters().ranking === 'kind' ? '# in kind' : '#' }}</th><th>Piece</th><th>Score</th><th>Band</th><th>Kind</th></tr></thead>
+            <tbody>
+              @for (p of page()?.items ?? []; track p.id) {
+                <tr [class.sel]="p.id === selectedId()" (click)="pick(p.id)" tabindex="0" (keydown.enter)="pick(p.id)">
+                  <td class="num">{{ rankOf(p) | number }}</td>
+                  <td>{{ p.id }}<div class="small">{{ p.board }}@if (p.status !== 'hidden') { · {{ statusShort(p.status) }} }</div></td>
+                  <td class="num">{{ p.score | number: '1.2-2' }}</td>
+                  <td><span class="dot" [style.background]="colorOf(bandOf(p))"></span>{{ bandOf(p) }}</td>
+                  <td>{{ p.kind === 'line' ? 'ditch' : 'area' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          <div class="pager">
+            <button type="button" class="btn ghost" (click)="prev()" [disabled]="pageNo() <= 1">Previous</button>
+            <span>Page {{ pageNo() | number }} of {{ pages() | number }}</span>
+            <button type="button" class="btn ghost" (click)="next()" [disabled]="pageNo() >= pages()">Next</button>
+          </div>
+        }
+
+        @case ('blocks') {
+          <p class="hint">The 5-km blocks, sorted by how many of their ranked pieces fall in the first 5 % of effort. Useful to plan one field day.</p>
+          <table class="grid">
+            <thead><tr><th>Block</th><th>Pieces</th><th>Top 5 %</th><th>Top 30 %</th><th>Top 30 % km</th></tr></thead>
+            <tbody>
+              @for (b of blocks(); track b.blockId) {
+                <tr (click)="fitBlock(b)" tabindex="0" (keydown.enter)="fitBlock(b)">
+                  <td>{{ b.blockId }}<div><button type="button" class="link small" (click)="showBlockList(b); $event.stopPropagation()">list pieces</button></div></td>
+                  <td class="num">{{ b.pieces | number }}</td>
+                  <td class="num">{{ b.top5 | number }}</td>
+                  <td class="num">{{ b.top30 | number }}</td>
+                  <td class="num">{{ b.topEffortKm | number: '1.0-0' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+
+        @case ('about') {
+          <div class="about">
+            <h3>What you are looking at</h3>
+            <p>
+              Water pieces in De Dommel and Aa en Maas, ranked by a model score. The score comes from a random forest on monthly
+              Sentinel-2 values (median over 2018 to 2025) and the size and kind of the piece. Walking the pieces from the top of the list
+              checks the places the model likes most first.
+            </p>
+            <h3>How well did it work (tested on held-out 5-km blocks)</h3>
+            <p>Share of the recorded target-plant pieces that sit in the first part of the effort, against what a random order would give:</p>
+            @for (f of found(); track f.effort) {
+              <div class="bar">
+                <span>{{ f.effort }} % effort</span>
+                <div class="track"><i class="rand" [style.width.%]="f.effort"></i><i class="real" [style.width.%]="f.found * 100"></i></div>
+                <span class="num">{{ f.found * 100 | number: '1.0-0' }} % <small>(random {{ f.effort }} %)</small></span>
+              </div>
+            }
+            @if (summary()?.auc !== null) {
+              <p>
+                Against places that were surveyed without finding a target plant, the score is no better than a coin flip (AUC
+                {{ summary()?.auc | number: '1.2-2' }}). So it points at where plants are recorded, not at where they are missing.
+              </p>
+            }
+            <h3>Read this before using it</h3>
+            <ul>
+              <li><b>Fact:</b> only {{ summary()?.pieces | number }} sampled pieces are ranked, out of about 115,000 in the network. The random-sample pieces stand for 12 to 40 network pieces each. The dense clusters on the map are where NDFF records exist.</li>
+              <li><b>Fact:</b> the scores of ranked pieces are out-of-fold (their own 5-km block was held out when scoring).</li>
+              <li><b>Assumption, not tested:</b> NDFF records follow where observers look, so the score may partly learn observer habits.</li>
+              <li><b>Fact:</b> the pooled list under-covers ditches 3 m wide or less. Switch to "Ditches and areas apart" to correct for it.</li>
+              <li><b>Open:</b> whether the NDFF status shown here may be shown to people outside the team has not been checked with the NDFF licence. Start the API with <code>SHOW_NDFF_STATUS=false</code> to hide it.</li>
+              <li>Labels are presence only: no record does not mean no plant.</li>
+            </ul>
+            <h3>Band limits</h3>
+            <table class="grid">
+              <thead><tr><th>Band</th><th>Min score</th><th>Network pieces in the first x %</th></tr></thead>
+              <tbody>
+                @for (c of summary()?.cutoffs ?? []; track c.band) {
+                  <tr><td>{{ c.band }}</td><td class="num">{{ c.minScore | number: '1.2-2' }}</td><td class="num">{{ c.networkPiecesRepresented | number }}</td></tr>
+                }
+              </tbody>
+            </table>
+            <p class="hint">The final decision on where to go and what to report stays with the field team.</p>
+          </div>
+        }
+      }
+    </div>
+  </aside>
+</main>

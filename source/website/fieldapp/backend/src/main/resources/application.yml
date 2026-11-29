@@ -1,0 +1,16 @@
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json,text/csv,text/html,application/javascript,text/css
+    min-response-size: 1024
+spring:
+  application:
+    name: screening-api
+ranking:
+  # ranked_list.csv, band_cutoffs.csv and ranking_report.txt of the ranking step (override with RANKING_DIR)
+  dir: ${RANKING_DIR:./data}
+  # false hides what comes from NDFF records (check the NDFF licence before showing it outside the team)
+  show-ndff-status: ${SHOW_NDFF_STATUS:true}
+  # origin of the Angular dev server (ng serve); the built site is served by this application itself
+  cors-origin: ${CORS_ORIGIN:http://localhost:4200}
