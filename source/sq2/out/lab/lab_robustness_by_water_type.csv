@@ -1,0 +1,52 @@
+water_type,feature,window,n_pos,n_neg,auc_size_matched
+"lines (ditches, canals)",B02,summer,499,1621,0.694859513957157
+"lines (ditches, canals)",B03,summer,499,1621,0.6915113966301639
+"lines (ditches, canals)",B04,summer,499,1621,0.6880192496742187
+"lines (ditches, canals)",B05,summer,499,1621,0.6566859468233465
+"lines (ditches, canals)",B06,summer,499,1621,0.517994558880684
+"lines (ditches, canals)",B07,summer,499,1621,0.5039711026268261
+"lines (ditches, canals)",B08,summer,499,1621,0.481269289682449
+"lines (ditches, canals)",B8A,summer,499,1621,0.48548044169086213
+"lines (ditches, canals)",B11,summer,499,1621,0.635215244278823
+"lines (ditches, canals)",B12,summer,499,1621,0.6957671292380146
+"lines (ditches, canals)",NDVI,summer,499,1621,0.32935918246039186
+"lines (ditches, canals)",NDWI,summer,499,1621,0.6679305457122608
+"lines (ditches, canals)",NDMI,summer,499,1621,0.3710386136576667
+"lines (ditches, canals)",NDRE,summer,499,1621,0.3653848791751446
+"lines (ditches, canals)",MNDWI,summer,499,1621,0.6459637411124575
+"lines (ditches, canals)",EVI,summer,499,1621,0.3977172446903363
+"lines (ditches, canals)",FAI,summer,499,1621,0.4143618115726664
+"areas, sqrt(area) < 50 m",B02,summer,297,496,0.548761980830671
+"areas, sqrt(area) < 50 m",B03,summer,297,496,0.5367478700745474
+"areas, sqrt(area) < 50 m",B04,summer,297,496,0.586907614483493
+"areas, sqrt(area) < 50 m",B05,summer,297,496,0.5952742279020234
+"areas, sqrt(area) < 50 m",B06,summer,297,496,0.5264643237486688
+"areas, sqrt(area) < 50 m",B07,summer,297,496,0.5187965921192759
+"areas, sqrt(area) < 50 m",B08,summer,297,496,0.4823349307774228
+"areas, sqrt(area) < 50 m",B8A,summer,297,496,0.5257654419595315
+"areas, sqrt(area) < 50 m",B11,summer,297,496,0.6168130990415336
+"areas, sqrt(area) < 50 m",B12,summer,297,496,0.6120873269435569
+"areas, sqrt(area) < 50 m",NDVI,summer,297,496,0.41741214057507986
+"areas, sqrt(area) < 50 m",NDWI,summer,297,496,0.5474174653887114
+"areas, sqrt(area) < 50 m",NDMI,summer,297,496,0.3696485623003195
+"areas, sqrt(area) < 50 m",NDRE,summer,297,496,0.4180378061767838
+"areas, sqrt(area) < 50 m",MNDWI,summer,297,496,0.41344515441959534
+"areas, sqrt(area) < 50 m",EVI,summer,297,496,0.45391373801916934
+"areas, sqrt(area) < 50 m",FAI,summer,297,496,0.4520101171458999
+"areas, sqrt(area) >= 50 m",B02,summer,225,413,0.4767135642135642
+"areas, sqrt(area) >= 50 m",B03,summer,225,413,0.44496753246753246
+"areas, sqrt(area) >= 50 m",B04,summer,225,413,0.5030122655122655
+"areas, sqrt(area) >= 50 m",B05,summer,225,413,0.4947150072150072
+"areas, sqrt(area) >= 50 m",B06,summer,225,413,0.4893488455988456
+"areas, sqrt(area) >= 50 m",B07,summer,225,413,0.49312770562770564
+"areas, sqrt(area) >= 50 m",B08,summer,225,413,0.4675685425685426
+"areas, sqrt(area) >= 50 m",B8A,summer,225,413,0.49752886002886004
+"areas, sqrt(area) >= 50 m",B11,summer,225,413,0.5158189033189033
+"areas, sqrt(area) >= 50 m",B12,summer,225,413,0.5122655122655123
+"areas, sqrt(area) >= 50 m",NDVI,summer,225,413,0.4622113997113997
+"areas, sqrt(area) >= 50 m",NDWI,summer,225,413,0.5131854256854257
+"areas, sqrt(area) >= 50 m",NDMI,summer,225,413,0.403030303030303
+"areas, sqrt(area) >= 50 m",NDRE,summer,225,413,0.5050685425685426
+"areas, sqrt(area) >= 50 m",MNDWI,summer,225,413,0.4448953823953824
+"areas, sqrt(area) >= 50 m",EVI,summer,225,413,0.46035353535353535
+"areas, sqrt(area) >= 50 m",FAI,summer,225,413,0.4577020202020202
