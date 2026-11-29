@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+in/
+out/*
+!out/field/
+!out/lab/
+!out/figures/

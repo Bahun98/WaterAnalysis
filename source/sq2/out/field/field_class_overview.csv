@@ -1,0 +1,5 @@
+ref_class,n_units,share_area_units,median_size_m,n_train,n_test,median_clear_dates_season,share_area_30-50,share_area_50-100,share_area_<30,share_area_>=100,share_line_3-6,share_line_<=3
+invasive,1021,0.5112634671890304,18.49324200890693,795,226,211.0,0.175,0.175,0.116,0.045,0.214,0.274
+open_water,256,1.0,139.1490014349353,175,81,173.0,0.0,0.0,0.0,1.0,0.0,0.0
+other_vegetation,2391,0.3220409870347135,1.75,1803,588,212.0,0.114,0.115,0.094,0.0,0.113,0.565
+unlabelled,2843,0.48716144917340837,4.5,2078,765,201.0,0.166,0.103,0.219,0.0,0.224,0.289

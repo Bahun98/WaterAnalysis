@@ -1,0 +1,8 @@
+item,value,detail
+best_single_feature_window_median,B12|m06,"positives higher; train size-matched AUC 0.717 [0.609, 0.756]"
+best_single_image_feature,B12|jun01,"positives higher; train size-matched AUC 0.662 [0.558, 0.701]"
+chosen_feature_1,B12|summer,"forward selection, structure of the water piece always included"
+chosen_feature_2,FAI|late-summer,"forward selection, structure of the water piece always included"
+chosen_feature_3,B02|late,"forward selection, structure of the water piece always included"
+chosen_feature_4,NDRE|summer,"forward selection, structure of the water piece always included"
+chosen_feature_5,B08|late,"forward selection, structure of the water piece always included"
